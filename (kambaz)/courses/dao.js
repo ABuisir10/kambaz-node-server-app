@@ -18,7 +18,7 @@ async function findCoursesForEnrolledUser(userId) {
 }
 
   function createCourse(course) {
-    return model.create(newCourse);
+    return model.create({ ...course, _id: uuidv4() });
   }
    function deleteCourse(courseId) {
    return model.deleteOne({ _id: courseId });

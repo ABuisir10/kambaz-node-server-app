@@ -3,7 +3,7 @@ import model from "../courses/model.js";
 export default function ModulesDao(db) {
   async function findModulesForCourse(courseId) {
     const course = await model.findById(courseId);
-   return course.modules;
+   return course?.modules || [];
   }
  async function createModule(courseId, module) {
    const newModule = { ...module, _id: uuidv4() };
