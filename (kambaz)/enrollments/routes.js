@@ -2,28 +2,25 @@ import EnrollmentsDao from "./dao.js";
 export default function EnrollmentsRoutes(app, db) {
   const dao = EnrollmentsDao(db);
 
-  const enrollUserInCourse = (req, res) => {
-    let { userId, courseId } = req.params;
-    if (userId === "current") {
+  const enrollUserInCourse = async (req, res) => {
+    let { uid, cid } = req.params;
+    if (uid === "current") {
       const currentUser = req.session["currentUser"];
-      if (!currentUser) { res.sendStatus(401); return; }
-      userId = currentUser._id;
+      uid = currentUser._id;
     }
-    dao.enrollUserInCourse(userId, courseId);
-    res.sendStatus(200);
+    const status = await enrollmentsDao.enrollUserInCourse(uid, cid);
+    res.send(status);
   };
-
-  const unenrollUserFromCourse = (req, res) => {
-    let { userId, courseId } = req.params;
-    if (userId === "current") {
+  const unenrollUserFromCourse = async (req, res) => {
+    let { uid, cid } = req.params;
+    if (uid === "current") {
       const currentUser = req.session["currentUser"];
-      if (!currentUser) { res.sendStatus(401); return; }
-      userId = currentUser._id;
+      uid = currentUser._id;
     }
-    dao.unenrollUserFromCourse(userId, courseId);
-    res.sendStatus(200);
+    const status = await enrollmentsDao.unenrollUserFromCourse(uid, cid);
+    res.send(status);
   };
+  app.post("/api/users/:uid/courses/:cid", enrollUserInCourse);
+  app.delete("/api/users/:uid/courses/:cid", unenrollUserFromCourse);
 
-  app.post("/api/users/:userId/courses/:courseId", enrollUserInCourse);
-  app.delete("/api/users/:userId/courses/:courseId", unenrollUserFromCourse);
 }

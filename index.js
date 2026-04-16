@@ -38,7 +38,7 @@ app.use(express.json());
 UserRoutes(app, db);
 CourseRoutes(app, db);
 ModulesRoutes(app, db);
-AssignmentsRoutes(app, db);
+AssignmentsRoutes(app);
 EnrollmentsRoutes(app, db);
 Lab5(app)
 Hello(app)
